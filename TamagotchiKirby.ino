@@ -1,21 +1,15 @@
 #include <TFT_eSPI.h>
-#include <RotaryEncoder.h>
-#include <OneButton.h>
 #include "commun.h"
+#include "input.h"
 
 // ---- Pins of the T-Embed CC1101 ----
 const int PIN_PWR_EN    = 15;  // powers the screen and the other parts
 const int PIN_BACKLIGHT = 21;
 const int PIN_SD_CS     = 13;  // SD card and radio share the SPI wires
 const int PIN_RADIO_CS  = 12;  // with the screen: keep them switched off
-const int PIN_ENC_A     = 4;
-const int PIN_ENC_B     = 5;
-const int PIN_ENC_KEY   = 0;   // pressing the knob
 const int PIN_LEDS = 14;
 CRGB leds[NB_LEDS];
 
-OneButton bouton(PIN_ENC_KEY, true);
-RotaryEncoder encoder(PIN_ENC_B, PIN_ENC_A, RotaryEncoder::LatchMode::TWO03);
 TFT_eSPI tft;
 TFT_eSprite ecran(&tft);
 bool must_draw = false;
@@ -36,22 +30,18 @@ void setup()
   turn_leds_on();
 
   PPM.init(Wire, 8, 18, BQ25896_SLAVE_ADDRESS);  // SDA 8, SCL 18
-  bouton.attachLongPressStart(eteindre);
 
   tft.begin();
   tft.setRotation(3);             // 320 x 170, landscape
   if (ecran.createSprite(SCREEN_W, SCREEN_H) == nullptr)
     Serial.println("pas de RAM");
-  bouton.attachClick(on_click);
+  input_init(on_click, eteindre);
   anciennePos = 0;
   draw_main_screen();
   ecran.pushSprite(0, 0);
 
   pinMode(PIN_BACKLIGHT, OUTPUT); digitalWrite(PIN_BACKLIGHT, HIGH);
 }
-
-// in setup():
-
 
 // new function:
 void eteindre() {
@@ -82,9 +72,8 @@ void loop()
 
 void handle_input()
 {
-  encoder.tick();
-  long pos = encoder.getPosition();
-  bouton.tick();
+  input_tick();
+  long pos = input_get_pos();
   pos = ((pos % current_nb_pos) + current_nb_pos) % current_nb_pos;
   if (pos != anciennePos) {
     // the knob moved: pos > anciennePos means one way, otherwise the other
@@ -124,7 +113,7 @@ void go_to_screen(Screen screen,int nbpos, int pos)
   draw_screen(screen);
   current_screen = screen;
   current_nb_pos = nbpos;
-  encoder.setPosition(pos);
+  input_set_pos(pos);
   anciennePos = pos;
 }
 

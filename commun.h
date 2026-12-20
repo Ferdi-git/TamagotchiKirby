@@ -19,8 +19,6 @@ const int SCREEN_W = 320;
 const int SCREEN_H = 170;
 
 // ---- Barre de boutons ----
-// On Wokwi the buttons were 55 px at y = 180. That is below the bottom
-// of this screen, so they are smaller and higher now.
 const int BTN_SIZE   = 40;   // width and height of one button
 const int BTN_RADIUS = 8;    // rounded corners
 const int BTN_X0     = 20;   // x of the first button
