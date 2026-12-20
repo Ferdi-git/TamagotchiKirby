@@ -1,13 +1,9 @@
 #include <TFT_eSPI.h>
 #include "commun.h"
+#include "pin_config.h"
 #include "input.h"
 
-// ---- Pins of the T-Embed CC1101 ----
-const int PIN_PWR_EN    = 15;  // powers the screen and the other parts
-const int PIN_BACKLIGHT = 21;
-const int PIN_SD_CS     = 13;  // SD card and radio share the SPI wires
-const int PIN_RADIO_CS  = 12;  // with the screen: keep them switched off
-const int PIN_LEDS = 14;
+
 CRGB leds[NB_LEDS];
 
 TFT_eSPI tft;
@@ -29,7 +25,7 @@ void setup()
 
   turn_leds_on();
 
-  PPM.init(Wire, 8, 18, BQ25896_SLAVE_ADDRESS);  // SDA 8, SCL 18
+  PPM.init(Wire, PIN_I2C_SDA, PIN_I2C_SCL, BQ25896_SLAVE_ADDRESS);  // SDA 8, SCL 18
 
   tft.begin();
   tft.setRotation(3);             // 320 x 170, landscape
