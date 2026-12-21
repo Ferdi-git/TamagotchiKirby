@@ -2,13 +2,10 @@
 #include "commun.h"
 #include "pin_config.h"
 #include "input.h"
-
+#include "display.h"
 
 CRGB leds[NB_LEDS];
 
-TFT_eSPI tft;
-TFT_eSprite ecran(&tft);
-bool must_draw = false;
 long anciennePos = 0;
 Screen current_screen = MAIN_SCREEN;
 int current_nb_pos = 5;
@@ -27,20 +24,19 @@ void setup()
 
   PPM.init(Wire, PIN_I2C_SDA, PIN_I2C_SCL, BQ25896_SLAVE_ADDRESS);  // SDA 8, SCL 18
 
-  tft.begin();
-  tft.setRotation(3);             // 320 x 170, landscape
-  if (ecran.createSprite(SCREEN_W, SCREEN_H) == nullptr)
-    Serial.println("pas de RAM");
+
+  display_init();
   input_init(on_click, eteindre);
   anciennePos = 0;
   draw_main_screen();
-  ecran.pushSprite(0, 0);
+  display_push();
 
   pinMode(PIN_BACKLIGHT, OUTPUT); digitalWrite(PIN_BACKLIGHT, HIGH);
 }
 
 // new function:
-void eteindre() {
+void eteindre()
+{
   // 1. wait until you let go of the knob,
   while (digitalRead(PIN_ENC_KEY) == LOW) delay(10);
 
@@ -55,15 +51,9 @@ void eteindre() {
 }
 void loop()
 {
-  must_draw = false;
-
   handle_input();
-
-  if(must_draw)
-  {
-    ecran.pushSprite(0, 0);
-  }
-
+  if(display_needs_redraw())
+    display_push();
 }
 
 void handle_input()

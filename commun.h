@@ -7,6 +7,7 @@
 #include <RotaryEncoder.h>
 #include <OneButton.h>
 #include <FastLED.h>
+#include "display.h"
 
 // ---- Constantes ----
 const uint16_t GRIS_FOND  = 0x2103;
@@ -36,8 +37,6 @@ enum Screen
 };
 
 // ---- Variables globales ----
-extern TFT_eSPI         tft;
-extern TFT_eSprite      ecran;   // a "sprite" is TFT_eSPI's canvas: draw in memory, then push
 extern RotaryEncoder    encoder;
 extern OneButton        bouton;
 extern Screen             current_screen;
