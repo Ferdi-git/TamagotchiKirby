@@ -1,10 +1,10 @@
 
 #include <TFT_eSPI.h>
 #include "display.h"
-#include "commun.h"
 
-bool must_draw = false;
-TFT_eSPI tft;
+static bool must_draw = false;
+static TFT_eSPI tft;
+TFT_eSprite ecran(&tft);
 
 void display_init()
 {
