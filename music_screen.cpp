@@ -1,6 +1,7 @@
 
 
 #include "commun.h"
+#include "ui.h"
 
 void  draw_music_background();
 
@@ -22,9 +23,8 @@ void action_music_screen()
 void draw_music_screen()
 {
   draw_music_background();
-  draw_buttons();
-  draw_time();
-  draw_selectedbox(anciennePos);
+  ui_draw_time();
+  ui_draw_bar(anciennePos);
 }
 
 

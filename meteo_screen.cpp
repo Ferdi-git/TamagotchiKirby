@@ -1,5 +1,6 @@
 
 #include "commun.h"
+#include "ui.h"
 
 void  draw_meteo_background();
 
@@ -22,9 +23,8 @@ void action_meteo_screen()
 void draw_meteo_screen()
 {
   draw_meteo_background();
-    draw_buttons();
-  draw_time();
-  draw_selectedbox(anciennePos);
+  ui_draw_time();
+  ui_draw_bar(anciennePos);
 }
 
 void draw_meteo_background()

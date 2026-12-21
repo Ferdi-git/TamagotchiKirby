@@ -1,12 +1,12 @@
 
 #include "commun.h"
+#include "ui.h"
 
 int kirby_x = 155;
 int kirby_y = 78;
 
 void draw_main_background();
 void draw_kirby();
-void draw_time();
 void change_led_color();
 
 void action_main_screen()
@@ -40,9 +40,8 @@ void draw_main_screen()
 {
   draw_main_background();
   draw_kirby();
-  draw_buttons();
   draw_time();
-  draw_selectedbox(anciennePos);
+  ui_draw_bar(anciennePos);
   change_led_color();
 }
 

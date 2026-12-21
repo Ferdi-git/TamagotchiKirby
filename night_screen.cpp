@@ -1,6 +1,7 @@
 
 
 #include "commun.h"
+#include "ui.h"
 
 void  draw_night_background();
 
@@ -21,9 +22,8 @@ void action_night_screen()
 void draw_night_screen()
 {
   draw_night_background();
-    draw_buttons();
-  draw_time();
-  draw_selectedbox(anciennePos);
+  ui_draw_time();
+  ui_draw_bar(anciennePos);
 }
 
 
