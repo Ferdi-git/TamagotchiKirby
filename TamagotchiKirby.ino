@@ -26,7 +26,6 @@ void setup()
 
 
   display_init();
-  input_init(on_click, eteindre);
   anciennePos = 0;
   draw_main_screen();
   display_request_redraw();
@@ -52,12 +51,26 @@ void eteindre()
 }
 void loop()
 {
-  input_update();
+  handle_input();
   if(display_needs_redraw())
     display_push();
 }
 
+void handle_input()
+{
+  input_tick();
+  long pos = input_get_pos();
+  pos = ui_wrap(pos,current_nb_pos);
+  if (pos != anciennePos) {
+    // the knob moved: pos > anciennePos means one way, otherwise the other
+    ui_draw_bar(pos);
+    anciennePos = pos;
+    Serial.println(pos);
+    // only send the button bar to the screen (faster than the whole screen)
+    ecran.pushSprite(0, BTN_Y, 0, BTN_Y, SCREEN_W, SCREEN_H - BTN_Y);
+  }  
 
+}
 
 void on_click()
 {
