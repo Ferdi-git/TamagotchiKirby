@@ -10,12 +10,7 @@
 #include "display.h"
 
 
-// ---- Barre de boutons ----
-const int BTN_SIZE   = 40;   // width and height of one button
-const int BTN_RADIUS = 8;    // rounded corners
-const int BTN_X0     = 20;   // x of the first button
-const int BTN_STEP   = 60;   // distance from one button to the next
-const int BTN_Y      = 126;  // y of the top of the buttons
+
 
 // ---- Écrans ----
 enum Screen
@@ -38,10 +33,6 @@ const int NB_LEDS = 8;
 
 // ---- Commun ----
 void go_to_screen(Screen screen, int nbpos, int pos);
-void draw_border(int x, int y, uint16_t couleur, int epaisseur);
-void draw_buttons();
-void draw_selectedbox(int pos);
-void draw_time();
 
 // ---- Écrans ----
 void draw_main_screen();   void action_main_screen();   void draw_kirby();

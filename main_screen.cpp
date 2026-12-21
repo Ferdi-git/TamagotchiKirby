@@ -46,13 +46,7 @@ void draw_main_screen()
   change_led_color();
 }
 
-void draw_time()
-{
-  ecran.setTextColor(TFT_WHITE);
-  ecran.setTextSize(3);
-  ecran.setCursor(10, 10);
-  ecran.print("18H30");
-}
+
 
 // Clouds: same x, y squeezed from 240 to 170 px high
 void draw_main_background()

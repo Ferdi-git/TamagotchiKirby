@@ -2,7 +2,7 @@
 #include "commun.h"
 #include "pin_config.h"
 #include "input.h"
-#include "display.h"
+#include "ui.h"
 
 CRGB leds[NB_LEDS];
 
@@ -61,10 +61,10 @@ void handle_input()
 {
   input_tick();
   long pos = input_get_pos();
-  pos = ((pos % current_nb_pos) + current_nb_pos) % current_nb_pos;
+  pos = ui_wrap(pos,current_nb_pos);
   if (pos != anciennePos) {
     // the knob moved: pos > anciennePos means one way, otherwise the other
-    draw_selectedbox(pos);
+    ui_draw_bar(pos);
     anciennePos = pos;
     Serial.println(pos);
     // only send the button bar to the screen (faster than the whole screen)
@@ -126,36 +126,6 @@ void draw_screen(Screen screen)
   }
 }
 
-
-void draw_selectedbox(int pos)
-{
-  int oldx = BTN_X0 + anciennePos * BTN_STEP;
-  draw_border(oldx, BTN_Y, GRIS_FOND, 4);   // erase the pink border
-  draw_border(oldx, BTN_Y, GRIS_BORD, 3);   // put the normal border back
-  draw_border(BTN_X0 + pos * BTN_STEP, BTN_Y, BLUSH_PINK, 4);
-}
-
-
-void draw_buttons()
-{
-  for (int b = 0; b < 5; b++)
-  {
-    int x = BTN_X0 + b * BTN_STEP;
-    ecran.fillRoundRect(x, BTN_Y, BTN_SIZE, BTN_SIZE, BTN_RADIUS, GRIS_FOND);
-    draw_border(x, BTN_Y, GRIS_BORD, 3);
-  }
-  // moon on the last button (centre of button 4)
-  int cx = BTN_X0 + 4 * BTN_STEP + BTN_SIZE / 2;
-  int cy = BTN_Y + BTN_SIZE / 2;
-  ecran.fillEllipse(cx, cy, 14, 14, 0xFFFF);
-  ecran.fillEllipse(cx + 4, cy, 11, 11, GRIS_FOND);
-}
-
-void draw_border(int x, int y, uint16_t couleur, int epaisseur)
-{
-  for (int i = 0; i < epaisseur; i++)
-    ecran.drawRoundRect(x + i, y + i, BTN_SIZE - 2*i, BTN_SIZE - 2*i, BTN_RADIUS - 2*i, couleur);
-}
 
 void   turn_leds_on()
 {
