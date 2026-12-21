@@ -14,7 +14,7 @@ void action_games_screen()
     default:
       break;
   }
-  must_draw = true;
+  display_request_redraw();
 }
 
 void draw_games_screen()

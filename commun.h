@@ -9,15 +9,6 @@
 #include <FastLED.h>
 #include "display.h"
 
-// ---- Constantes ----
-const uint16_t GRIS_FOND  = 0x2103;
-const uint16_t GRIS_BORD  = 0x4228;
-const uint16_t KIRBY_PINK = 0xFD9D;
-const uint16_t BLUSH_PINK = 0xFC9D;
-
-// ---- Taille de l'écran (T-Embed: 320 x 170) ----
-const int SCREEN_W = 320;
-const int SCREEN_H = 170;
 
 // ---- Barre de boutons ----
 const int BTN_SIZE   = 40;   // width and height of one button
@@ -42,7 +33,6 @@ extern OneButton        bouton;
 extern Screen             current_screen;
 extern int              current_nb_pos;
 extern long             anciennePos;
-extern bool             must_draw;
 extern CRGB leds[];
 const int NB_LEDS = 8;
 

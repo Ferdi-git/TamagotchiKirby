@@ -14,7 +14,7 @@ void action_music_screen()
     default:
       break;
   }
-  must_draw = true;
+  display_request_redraw();
 }
 
 

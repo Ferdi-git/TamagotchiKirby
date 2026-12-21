@@ -33,7 +33,7 @@ void action_main_screen()
     default:
       break;
   }
-  must_draw = true;
+  display_request_redraw();
 }
 
 void draw_main_screen()

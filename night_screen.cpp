@@ -14,7 +14,7 @@ void action_night_screen()
     default:
       break;
   }
-  must_draw = true;
+  display_request_redraw();
 }
 
 

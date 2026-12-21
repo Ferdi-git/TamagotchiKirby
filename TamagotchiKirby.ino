@@ -29,6 +29,7 @@ void setup()
   input_init(on_click, eteindre);
   anciennePos = 0;
   draw_main_screen();
+  display_request_redraw();
   display_push();
 
   pinMode(PIN_BACKLIGHT, OUTPUT); digitalWrite(PIN_BACKLIGHT, HIGH);

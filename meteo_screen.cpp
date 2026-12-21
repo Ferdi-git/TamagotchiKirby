@@ -12,8 +12,9 @@ void action_meteo_screen()
       go_to_screen(MAIN_SCREEN, 5, 0);
     default:
       break;
-  }
-  must_draw = true;
+  } 
+  display_request_redraw();
+
 }
 
 

@@ -1,6 +1,7 @@
 #include <Arduino.h>
 #include <RotaryEncoder.h>
 #include <OneButton.h>
+#include "pin_config.h"
 #include "input.h"
 
 static OneButton     bouton(PIN_ENC_KEY, true);
