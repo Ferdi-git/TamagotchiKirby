@@ -40,7 +40,7 @@ void draw_main_screen()
 {
   draw_main_background();
   draw_kirby();
-  draw_time();
+  ui_draw_time();
   ui_draw_bar(anciennePos);
   change_led_color();
 }
